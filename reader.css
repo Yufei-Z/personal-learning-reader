@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --page: #f6f6f0;
+  --card: #fff;
+  --ink: #202a26;
+  --dim: #5a6861;
+  --line: #d5ded7;
+  --green: #215c43;
+  --wash: #eaf4ed;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #19231e;
+    --card: #222e27;
+    --ink: #eff4ee;
+    --dim: #b7c7bd;
+    --line: #43554a;
+    --green: #a0e0ba;
+    --wash: #2d4839;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+a { color: var(--green); text-underline-offset: .18em; }
+img { max-width: 100%; height: auto; }
+figure { margin: 1rem 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, label.button:focus-within, input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.site-header { border-bottom: 1px solid var(--line); padding: .9rem clamp(1rem, 4vw, 3rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--card); flex-wrap: wrap; }
+.brand { color: var(--green); font-weight: 720; letter-spacing: .06em; }
+.file-actions, .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.button { display: inline-flex; position: relative; align-items: center; color: var(--green); background: var(--card); border: 1px solid var(--line); border-radius: .45rem; padding: .3rem .65rem; }
+.button.primary { background: var(--wash); }
+.button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+main { width: min(100% - 2rem, 83rem); margin: 1.25rem auto 4rem; }
+.landing { max-width: 53rem; margin: clamp(2rem, 11vw, 7rem) auto; padding: clamp(1.4rem, 5vw, 3.4rem); background: var(--card); border: 1px solid var(--line); border-radius: .9rem; }
+h1, h2, h3 { line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.6rem, 4.4vw, 2.7rem); }
+h2 { font-size: 1.25rem; }
+h3 { font-size: .95rem; }
+.quiet { color: var(--dim); font-size: .9rem; }
+.kicker { color: var(--green); font-weight: 650; }
+.workspace { display: grid; grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.sidebar, .answer { background: var(--card); border: 1px solid var(--line); border-radius: .7rem; padding: clamp(.85rem, 3vw, 1.6rem); }
+.sidebar { position: sticky; top: 1rem; }
+.sidebar nav { max-height: 68vh; overflow-y: auto; }
+.sidebar label { display: block; font-size: .88rem; }
+.sidebar input[type=search] { width: 100%; margin: .4rem 0 .7rem; padding: .45rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--ink); background: var(--page); }
+.result { width: 100%; display: block; text-align: left; padding: .65rem .45rem; border: none; border-top: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.result[aria-current=true] { background: var(--wash); color: var(--green); }
+.result small { display: block; color: var(--dim); }
+.answer .text { margin: 1.35rem 0 2rem; overflow-wrap: anywhere; }
+.answer header p { margin: .35rem 0; }
+.thread { border: 1px solid var(--line); border-radius: .65rem; padding: .85rem; margin: .85rem 0; }
+.thread-title { color: var(--dim); padding-bottom: .45rem; border-bottom: 1px solid var(--line); }
+.post { border-radius: .45rem; padding: .65rem .8rem; margin: .55rem 0; overflow-wrap: anywhere; }
+.post.author { background: var(--wash); border-inline-start: 3px solid var(--green); }
+.post-header { display: flex; gap: .4rem .6rem; flex-wrap: wrap; align-items: baseline; }
+.post-body p { margin: .4em 0; }
+.badge { color: var(--green); font-weight: 700; font-size: .82rem; }
+.thread details { margin-left: .55rem; padding-left: .65rem; border-left: 1px solid var(--line); }
+summary { color: var(--green); cursor: pointer; font-size: .92rem; }
+@media (max-width: 720px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; }
+  .sidebar nav { max-height: 12rem; }
+}

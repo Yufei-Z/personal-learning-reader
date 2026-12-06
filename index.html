@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>个人学习库 · 回答阅读器</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <span class="brand">个人学习库</span>
+    <div class="file-actions">
+      <label class="button primary">打开档案文件夹<input id="directory" type="file" webkitdirectory multiple></label>
+      <label class="button">打开 JSONL<input id="file" type="file" accept=".jsonl,application/json,text/plain"></label>
+    </div>
+  </header>
+  <main>
+    <section id="landing" class="landing">
+      <p class="kicker">本地资料阅读</p>
+      <h1>知乎回答与讨论</h1>
+      <p>打开包含 <code>answers.jsonl</code> 和 <code>media</code> 的档案文件夹，就能搜索正文、翻看配图和答主参与的讨论。</p>
+      <p class="quiet">档案只在当前浏览器标签页读取。</p>
+    </section>
+    <p class="quiet" id="status" role="status" aria-live="polite"></p>
+    <div id="library" class="workspace" hidden>
+      <aside class="sidebar" aria-label="问题目录">
+        <label for="query">搜索标题、正文与评论</label>
+        <input id="query" type="search" autocomplete="off" placeholder="例如 仓位 周期">
+        <label class="checkbox"><input type="checkbox" id="discussed"> 有答主参与的讨论</label>
+        <p class="quiet" id="result-count" aria-live="polite"></p>
+        <nav id="answers" aria-label="回答列表"></nav>
+      </aside>
+      <article id="answer" class="answer"></article>
+    </div>
+  </main>
+</body>
+</html>
