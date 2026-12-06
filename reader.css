@@ -63,6 +63,21 @@ h3 { font-size: .95rem; }
 .badge { color: var(--green); font-weight: 700; font-size: .82rem; }
 .thread details { margin-left: .55rem; padding-left: .65rem; border-left: 1px solid var(--line); }
 summary { color: var(--green); cursor: pointer; font-size: .92rem; }
+.brand, a.button { text-decoration: none; }
+a.button:hover { text-decoration: underline; }
+.catalog { max-width: 52rem; }
+.catalog-intro { padding: clamp(1.25rem, 4vw, 3rem) 0 1rem; }
+.catalog-search { margin-bottom: 1rem; }
+.catalog-search label { display: block; }
+.catalog-search input { width: min(100%, 34rem); margin-top: .4rem; padding: .46rem .65rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: .4rem; }
+.catalog-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: .7rem; background: var(--card); }
+.catalog-entry { padding: .85rem clamp(.9rem, 3vw, 1.55rem); }
+.catalog-entry + .catalog-entry { border-top: 1px solid var(--line); }
+.catalog-entry h2 { margin: .18rem 0; font-size: 1.05rem; }
+.catalog-entry h2 a { color: var(--ink); text-decoration: none; }
+.catalog-entry h2 a:hover { color: var(--green); text-decoration: underline; }
+.catalog-source { margin: .25rem 0 0; font-size: .88rem; }
+.catalog-footer { padding: 1rem 0; }
 @media (max-width: 720px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; }
