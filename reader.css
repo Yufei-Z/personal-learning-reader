@@ -37,6 +37,17 @@ button:focus-visible, a:focus-visible, label.button:focus-within, input:focus-vi
 .button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 main { width: min(100% - 2rem, 83rem); margin: 1.25rem auto 4rem; }
 .landing { max-width: 53rem; margin: clamp(2rem, 11vw, 7rem) auto; padding: clamp(1.4rem, 5vw, 3.4rem); background: var(--card); border: 1px solid var(--line); border-radius: .9rem; }
+.landing .catalog-cta {
+  gap: .65rem;
+  padding: .5rem .9rem;
+  font-weight: 700;
+  background: var(--green);
+  color: var(--card);
+  border-color: var(--green);
+}
+.local-import { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: .95rem; }
+.local-import h2 { font-size: 1rem; }
+.local-import p { margin-bottom: 0; }
 h1, h2, h3 { line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
 h1 { font-size: clamp(1.6rem, 4.4vw, 2.7rem); }
 h2 { font-size: 1.25rem; }
